@@ -18,6 +18,10 @@
     <header>
       <nav>
         <img src="assets/img/Logo.png" alt="whitepace" />
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox" />
+        <label for="menu-toggle" class="menu-toggle">
+          <img src="assets/img/Hum-menu.png" alt="Open menu" />
+        </label>
         <ul class="nav-links">
           <li><a href="#">Products</a></li>
           <li><a href="#">Solutions</a></li>
@@ -30,11 +34,6 @@
             Try Whitepace free <img src="assets/img/arrowIcon.png" alt="" />
           </button>
         </div>
-        <img
-          class="menu-toggle"
-          src="assets/img/Hum-menu.png"
-          alt="Open menu"
-        />
       </nav>
     </header>
 
@@ -50,7 +49,11 @@
         <button>
           Try Taskey Free <img src="assets/img/arrowIcon.png" alt="" />
         </button>
-        <div class="placeholder"></div>
+        <img
+          class="mockup"
+          src="assets/img/hero-mockup.png"
+          alt="Whitepace dashboard showing projects and tasks"
+        />
       </section>
       <section class="section2">
         <h2>Project Management</h2>
@@ -62,7 +65,11 @@
         <button>
           Get Started <img src="assets/img/arrowIcon.png" alt="" />
         </button>
-        <div class="placeholder"></div>
+        <img
+          class="mockup"
+          src="assets/img/project-mockup.png"
+          alt="Project board with tasks, files and notes"
+        />
         <h2>Work together</h2>
         <p>
           With whitepace, share your notes with your colleagues and collaborate
@@ -80,10 +87,18 @@
           plugins using the Extension API.
         </p>
         <button>Let's Go <img src="assets/img/arrowIcon.png" alt="" /></button>
-        <div class="placeholder"></div>
+        <img
+          class="mockup"
+          src="assets/img/extension-mockup.png"
+          alt="Settings screen listing plugins and themes"
+        />
       </section>
       <section class="section4">
-        <div class="placeholder"></div>
+        <img
+          class="mockup"
+          src="assets/img/customise-mockup.png"
+          alt="Theme and layout options in the whitepace app"
+        />
         <h2>Customise it to your needs</h2>
         <p>
           Change the look and the behavior of the app with themes, plugins and
@@ -100,37 +115,82 @@
           Whether you want to get organized, keep your personal life on track,
           or boost workplace productivity, Evernote has the right plan for you.
         </p>
-        <section class="subsection5">
-          <p>Personal</p>
-          <p>$11.2</p>
-          <p>Keep home and family on track</p>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>Sync unlimited devices</p>
-          </div>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>10 GB monthly uploads</p>
-          </div>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>200 MB max. note size</p>
-          </div>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>Customize Home dashboard and access extra widgets</p>
-          </div>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>Connect primary Google Calendar account</p>
-          </div>
-          <div>
-            <img src="assets/img/goodtick.png" alt="" />
-            <p>Add due dates, reminders, and notifications to your tasks</p>
-          </div>
-          <button>Get Started</button>
-        </section>
-        <img src="assets/img/Slider.png" alt="" />
+        <div class="plans">
+          <article class="subsection5">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <p>Keep your notes in one place</p>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Sync across two devices</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>1 GB monthly uploads</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>25 MB max. note size</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Search through every note and tag</p>
+            </div>
+            <button>Start for free</button>
+          </article>
+          <article class="subsection5">
+            <h3>Personal</h3>
+            <p class="price">$11.2</p>
+            <p>Keep home and family on track</p>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Sync unlimited devices</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>10 GB monthly uploads</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>200 MB max. note size</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Customize Home dashboard and access extra widgets</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Connect primary Google Calendar account</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Add due dates, reminders, and notifications to your tasks</p>
+            </div>
+            <button>Get Started</button>
+          </article>
+          <article class="subsection5">
+            <h3>Organization</h3>
+            <p class="price">$24.9</p>
+            <p>Built for teams and companies</p>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Unlimited team members</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Shared workspaces with roles</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Admin controls and audit logs</p>
+            </div>
+            <div>
+              <img src="assets/img/goodtick.png" alt="" />
+              <p>Single sign-on for the whole company</p>
+            </div>
+            <button>Contact sales</button>
+          </article>
+        </div>
       </section>
       <section class="section6">
         <h2>Your work everywhere you are</h2>
@@ -179,17 +239,44 @@
       </section>
       <section class="section10">
         <h2>What Our Clients Says</h2>
-        <article>
-          <img src="assets/img/Quote.png" alt="" />
-          <p>
-            Taskkey is designed as a collaboration tool for businesses that is a
-            full project management solution.
-          </p>
-          <img src="assets/img/Avater.png" alt="Portrait of Oberon Shaw" />
-          <h4>Oberon Shaw, MCH</h4>
-          <p>Head of Talent Acquisition, North America</p>
-        </article>
-        <img src="assets/img/Slider.png" alt="" />
+        <div class="testimonials">
+          <article>
+            <img src="assets/img/Quote.png" alt="" />
+            <p>
+              Taskkey is designed as a collaboration tool for businesses that is
+              a full project management solution.
+            </p>
+            <img src="assets/img/Avater.png" alt="Portrait of Oberon Shaw" />
+            <h3>Oberon Shaw, MCH</h3>
+            <p>Head of Talent Acquisition, North America</p>
+          </article>
+          <article>
+            <img src="assets/img/Quote.png" alt="" />
+            <p>
+              Whitepace keeps our design and engineering teams on the same page.
+              Every task, note and file now lives in one place.
+            </p>
+            <img
+              src="assets/img/avatar-daniel.png"
+              alt="Portrait of Daniel Reyes"
+            />
+            <h3>Daniel Reyes, Nova Labs</h3>
+            <p>Product Lead, Europe</p>
+          </article>
+          <article>
+            <img src="assets/img/Quote.png" alt="" />
+            <p>
+              We moved our whole company over in a weekend. Setup was simple and
+              the support team answered every question quickly.
+            </p>
+            <img
+              src="assets/img/avatar-maya.png"
+              alt="Portrait of Maya Okafor"
+            />
+            <h3>Maya Okafor, Brightwave</h3>
+            <p>Operations Director, Africa</p>
+          </article>
+        </div>
       </section>
     </main>
     <footer>
@@ -232,7 +319,7 @@
           <a href="#">Media kit</a>
         </div>
         <div>
-          <h4>Try it Today</h4>
+          <h3 class="footer-cta">Try it Today</h3>
           <p>Get started for free. Add your whole team as your needs grow.</p>
           <button>
             Start today <img src="assets/img/arrowIcon.png" alt="" />

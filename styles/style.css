@@ -41,7 +41,7 @@ h2 {
   line-height: 1.2;
 }
 
-h4 {
+h3 {
   font-size: 1rem;
 }
 
@@ -76,7 +76,7 @@ button img {
   width: 16px;
 }
 
-/* ===== header ===== */
+/* ===== header: mobile menu is a hidden checkbox plus a label (no JavaScript) ===== */
 
 header {
   background-color: var(--navy);
@@ -84,14 +84,50 @@ header {
 
 header nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   padding: 16px var(--page-padding);
 }
 
-header img {
+header nav > img,
+.menu-toggle img {
   width: auto;
   height: 28px;
+}
+
+.menu-checkbox {
+  position: absolute;
+  opacity: 0;
+}
+
+.menu-toggle {
+  cursor: pointer;
+}
+
+.menu-checkbox:focus-visible + .menu-toggle {
+  outline: 3px solid var(--yellow);
+}
+
+.nav-links,
+.nav-actions {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0 0;
+  list-style: none;
+  color: var(--white);
+}
+
+.nav-actions button {
+  margin-top: 0;
+}
+
+.menu-checkbox:checked ~ .nav-links,
+.menu-checkbox:checked ~ .nav-actions {
+  display: flex;
 }
 
 /* ===== All sections, one centered column, full width ===== */
@@ -122,11 +158,11 @@ footer {
   color: var(--white);
 }
 
-.placeholder {
+.mockup {
   align-self: stretch;
-  height: 190px;
+  width: 100%;
+  height: auto;
   margin-top: 40px;
-  background-color: var(--sky);
 }
 
 /* hero */
@@ -144,11 +180,11 @@ footer {
   background-repeat: no-repeat;
 }
 
-.section1 .placeholder {
+.section1 .mockup {
   margin-top: 76px;
 }
 
-.section4 .placeholder {
+.section4 .mockup {
   margin-top: 0;
 }
 
@@ -157,6 +193,10 @@ footer {
 }
 
 /* pricing */
+
+.plans {
+  display: contents;
+}
 
 .subsection5 {
   display: flex;
@@ -192,12 +232,12 @@ footer {
   line-height: 1.3;
 }
 
-.subsection5 > p:first-child {
+.subsection5 > h3 {
   font-size: 1.5rem;
   font-weight: 600;
 }
 
-.subsection5 > p:nth-child(2) {
+.subsection5 > .price {
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.2;
@@ -229,7 +269,11 @@ footer {
   background-image: url("../assets/img/spirallinesvertical.png");
 }
 
-/* testimonials */
+/* testimonials: stacked on mobile, side by side on desktop */
+
+.testimonials {
+  display: contents;
+}
 
 .section10 article {
   display: flex;
@@ -257,11 +301,11 @@ footer {
   font-size: 2.5rem;
 }
 
-footer h3 {
+.section12 h3 {
   font-size: 1.125rem;
 }
 
-footer h4 {
+.footer-cta {
   font-size: 1.75rem;
 }
 
@@ -298,19 +342,7 @@ footer a:focus-visible {
   gap: 8px;
 }
 
-/* additional css due to more content on desktop */
-
-.nav-links,
-.nav-actions {
-  display: none;
-}
-
-.plans,
-.testimonials {
-  display: contents;
-}
-
-/* Tablet responsivenes: 768px; */
+/* ===== Tablet: 768px ===== */
 
 @media (min-width: 768px) {
   :root {
@@ -326,10 +358,8 @@ footer a:focus-visible {
     background-image: url("../assets/img/spirallinesvertical\(2\).png");
   }
 
-  .placeholder {
-    width: 100%;
+  .mockup {
     max-width: 550px;
-    height: 360px;
     margin-inline: auto;
   }
 
@@ -381,19 +411,11 @@ footer a:focus-visible {
   }
 }
 
-/*  Desktop: 1440px  */
+/* ===== Desktop: 1024px and up (layout) ===== */
 
-@media (min-width: 1440px) {
+@media (min-width: 1024px) {
   :root {
     --page-padding: 32px;
-  }
-
-  h1 {
-    font-size: 3.5rem;
-  }
-
-  h2 {
-    font-size: 4rem;
   }
 
   /* content capped at 1376px, backgrounds stay full width */
@@ -403,26 +425,29 @@ footer a:focus-visible {
     padding-inline: max(var(--page-padding), calc((100% - 1376px) / 2));
   }
 
-  /* ----- header ----- */
-  .menu-toggle {
+  /* ----- header: the links replace the hamburger ----- */
+  .menu-toggle,
+  .menu-checkbox {
     display: none;
   }
 
-  .nav-links {
+  .nav-links,
+  .nav-actions {
     display: flex;
-    gap: 40px;
+    flex-direction: row;
+    width: auto;
     padding: 0;
-    list-style: none;
-    color: var(--white);
+  }
+
+  .nav-links {
+    gap: 24px;
   }
 
   .nav-actions {
-    display: flex;
     gap: 16px;
   }
 
   .nav-actions button {
-    margin-top: 0;
     padding: 12px 24px;
   }
 
@@ -431,17 +456,15 @@ footer a:focus-visible {
     color: var(--navy);
   }
 
-  /* ----- shared mockup box ----- */
-  .placeholder,
-  .section1 .placeholder,
-  .section4 .placeholder {
-    width: 100%;
+  /* ----- mockup images fill their column ----- */
+  .mockup,
+  .section1 .mockup,
+  .section4 .mockup {
     max-width: none;
-    height: 450px;
     margin: 0;
   }
 
-  /* ----- two-column sections ----- */
+  /* ----- two-column sections: text block centered next to the image ----- */
   :is(.section1, .section3, .section4, .section7, .section9) {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -461,8 +484,44 @@ footer a:focus-visible {
       ". media";
   }
 
-  .section9 h2 {
-    font-size: 3.5rem;
+  /* media on the left */
+  :is(.section4, .section9) {
+    grid-template-areas:
+      "media ."
+      "media title"
+      "media text"
+      "media btn"
+      "media .";
+  }
+
+  .section1 > :nth-child(1),
+  .section3 > :nth-child(1),
+  :is(.section4, .section7, .section9) > :nth-child(2) {
+    grid-area: title;
+  }
+
+  .section1 > :nth-child(2),
+  .section3 > :nth-child(2),
+  :is(.section4, .section7, .section9) > :nth-child(3) {
+    grid-area: text;
+  }
+
+  .section1 > :nth-child(3),
+  .section3 > :nth-child(3),
+  :is(.section4, .section7, .section9) > :nth-child(4) {
+    grid-area: btn;
+  }
+
+  .section1 > :nth-child(4),
+  .section3 > :nth-child(4),
+  :is(.section4, .section7, .section9) > :nth-child(1) {
+    grid-area: media;
+    align-self: center;
+  }
+
+  .section4 h2,
+  .section7 h2 {
+    margin-top: 0;
   }
 
   /* ----- section 2: two rows, zig-zag ----- */
@@ -485,26 +544,42 @@ footer a:focus-visible {
     text-align: left;
   }
 
-  .section2 > :nth-child(1) { grid-area: t1; }
-  .section2 > :nth-child(2) { grid-area: p1; }
-  .section2 > :nth-child(3) { grid-area: b1; }
-  .section2 > :nth-child(4) { grid-area: m1; }
-  .section2 > :nth-child(5) { grid-area: t2; }
-  .section2 > :nth-child(6) { grid-area: p2; }
-  .section2 > :nth-child(7) { grid-area: b2; }
+  .section2 > :nth-child(1) {
+    grid-area: t1;
+  }
+
+  .section2 > :nth-child(2) {
+    grid-area: p1;
+  }
+
+  .section2 > :nth-child(3) {
+    grid-area: b1;
+  }
+
+  .section2 > :nth-child(4) {
+    grid-area: m1;
+  }
+
+  .section2 > :nth-child(5) {
+    grid-area: t2;
+  }
+
+  .section2 > :nth-child(6) {
+    grid-area: p2;
+  }
+
+  .section2 > :nth-child(7) {
+    grid-area: b2;
+  }
 
   .section2 > :nth-child(8) {
     grid-area: m2;
     justify-self: center;
   }
 
-  /* ----- pricing ----- */
+  /* ----- pricing: three cards, the middle one stands out ----- */
   .section5 > p {
     max-width: 970px;
-  }
-
-  .section5 > img {
-    display: none;
   }
 
   .section11 > p {
@@ -514,7 +589,7 @@ footer a:focus-visible {
   .plans {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 24px;
     align-items: center;
     align-self: stretch;
   }
@@ -523,14 +598,14 @@ footer a:focus-visible {
     width: auto;
     max-width: none;
     align-self: auto;
-    padding: 44px;
+    padding: 32px;
   }
 
   .plans .subsection5:nth-child(2) {
-    padding-block: 96px;
+    padding-block: 72px;
   }
 
-  .plans .subsection5:nth-child(2) > p:nth-child(2) {
+  .plans .subsection5:nth-child(2) > .price {
     color: var(--yellow);
   }
 
@@ -561,7 +636,7 @@ footer a:focus-visible {
     max-width: 1100px;
   }
 
-  /* ----- sponsors: logos spread edge to edge ----- */
+  /* ----- logos spread edge to edge ----- */
   .section8 {
     display: grid;
     grid-template-columns: repeat(4, auto);
@@ -573,54 +648,6 @@ footer a:focus-visible {
     grid-column: 1 / -1;
     justify-self: center;
   }
-
-  /* ----- testimonials ----- */
-
-  /* .testimonials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-    align-self: stretch;
-  }
-
-  .testimonials article {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    align-items: center;
-    column-gap: 16px;
-    row-gap: 8px;
-    width: auto;
-    max-width: none;
-    align-self: auto;
-  }
-
-  .testimonials article:not(:first-child) {
-    background-color: var(--blue);
-    color: var(--white);
-  }
-
-  .testimonials article:not(:first-child) > p:first-of-type {
-    border-bottom-color: var(--white);
-  }
-
-  .testimonials article > img:first-child,
-  .testimonials article > p:first-of-type {
-    grid-column: 1 / -1;
-    margin-bottom: 16px;
-  }
-
-  .testimonials article > img:nth-of-type(2) {
-    grid-row: 3 / span 2;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .testimonials article > h4,
-  .testimonials article > p:last-child {
-    grid-column: 2;
-  } */
 
   /* ----- footer ----- */
   .section12 {
@@ -651,5 +678,87 @@ footer a:focus-visible {
 
   .section13 > img {
     padding-left: 32px;
+  }
+
+  /* ----- testimonials: three cards side by side ----- */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-self: stretch;
+  }
+
+  .testimonials article {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 8px 16px;
+    width: auto;
+    max-width: none;
+    align-self: auto;
+  }
+
+  .testimonials article:not(:first-child) {
+    background-color: var(--blue);
+    color: var(--white);
+  }
+
+  .testimonials article > img:first-child,
+  .testimonials article > p:first-of-type {
+    grid-column: 1 / -1;
+    margin-bottom: 16px;
+  }
+
+  .testimonials article > img:nth-of-type(2) {
+    grid-row: 3 / span 2;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonials article > h3,
+  .testimonials article > p:last-child {
+    grid-column: 2;
+  }
+
+  .testimonials article:not(:first-child) > p:first-of-type {
+    border-bottom-color: var(--white);
+  }
+}
+
+/* ===== Large desktop: 1440px and up (bigger sizes only) ===== */
+
+@media (min-width: 1440px) {
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  h2 {
+    font-size: 4rem;
+  }
+
+  .nav-links {
+    gap: 40px;
+  }
+
+  .section9 h2 {
+    font-size: 3.5rem;
+  }
+
+  .plans {
+    gap: 32px;
+  }
+
+  .plans .subsection5 {
+    padding: 44px;
+  }
+
+  .plans .subsection5:nth-child(2) {
+    padding-block: 96px;
+  }
+
+  .testimonials {
+    gap: 32px;
   }
 }
