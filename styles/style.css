@@ -636,7 +636,7 @@ footer a:focus-visible {
     max-width: 1100px;
   }
 
-  /* ----- logos spread edge to edge ----- */
+  /* ----- sponsors: logos spread edge to edge ----- */
   .section8 {
     display: grid;
     grid-template-columns: repeat(4, auto);
