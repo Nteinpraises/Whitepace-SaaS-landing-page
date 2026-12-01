@@ -63,9 +63,11 @@ The project turns a Figma design into a single long page, from the header to the
 - Exporting assets from Figma and linking them with relative paths.
 - Writing semantic HTML with alt text that describes the image.
 
-## Links
+## Figma Link and live link
 
 - Figma design: <https://www.figma.com/design/Ip0YLscX7e46Dxu1cVreDB/Whitepace---SaaS-Landing-Page-(Community)?node-id=9-100>
+
+- <https://nteinpraises.github.io/Whitepace-SaaS-landing-page/>
 
 ## Screenshots
 
